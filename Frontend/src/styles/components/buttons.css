@@ -1,0 +1,747 @@
+/* src/styles/components/buttons.css - 🔘 ESTILOS DE BOTONES */
+
+/* ========================================
+   🔘 ESTILOS BASE DE BOTONES
+======================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: 1;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  transition: all var(--duration-button);
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+  user-select: none;
+  vertical-align: middle;
+  background-color: transparent;
+  min-height: var(--height-button);
+}
+
+.btn:disabled,
+.btn--disabled {
+  opacity: var(--disabled-opacity);
+  cursor: var(--disabled-cursor);
+  pointer-events: none;
+}
+
+.btn:focus {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+/* ========================================
+   🎨 VARIANTES DE BOTONES
+======================================== */
+
+/* Botón Primary */
+.btn--primary {
+  background-color: var(--color-primary-600);
+  border-color: var(--color-primary-600);
+  color: var(--color-text-inverse);
+  box-shadow: var(--shadow-button);
+}
+
+.btn--primary:hover {
+  background-color: var(--color-primary-700);
+  border-color: var(--color-primary-700);
+  box-shadow: var(--shadow-button-hover);
+  color: var(--color-text-inverse);
+  text-decoration: none;
+}
+
+.btn--primary:active {
+  background-color: var(--color-primary-800);
+  border-color: var(--color-primary-800);
+  box-shadow: var(--shadow-button);
+}
+
+/* Botón Secondary */
+.btn--secondary {
+  background-color: var(--color-background);
+  border-color: var(--border-color-secondary);
+  color: var(--color-text-primary);
+  box-shadow: var(--shadow-button);
+}
+
+.btn--secondary:hover {
+  background-color: var(--color-background-secondary);
+  border-color: var(--color-primary-500);
+  color: var(--color-primary-600);
+  box-shadow: var(--shadow-button-hover);
+  text-decoration: none;
+}
+
+.btn--secondary:active {
+  background-color: var(--color-background-tertiary);
+  box-shadow: var(--shadow-button);
+}
+
+/* Botón Outline */
+.btn--outline {
+  background-color: transparent;
+  border-color: var(--color-primary-500);
+  color: var(--color-primary-600);
+}
+
+.btn--outline:hover {
+  background-color: var(--color-primary-50);
+  border-color: var(--color-primary-600);
+  color: var(--color-primary-700);
+  text-decoration: none;
+}
+
+.btn--outline:active {
+  background-color: var(--color-primary-100);
+}
+
+/* Botón Ghost */
+.btn--ghost {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--color-text-secondary);
+}
+
+.btn--ghost:hover {
+  background-color: var(--color-background-secondary);
+  color: var(--color-text-primary);
+  text-decoration: none;
+}
+
+.btn--ghost:active {
+  background-color: var(--color-background-tertiary);
+}
+
+/* Botón Success */
+.btn--success {
+  background-color: var(--color-success-600);
+  border-color: var(--color-success-600);
+  color: var(--color-text-inverse);
+  box-shadow: var(--shadow-button);
+}
+
+.btn--success:hover {
+  background-color: var(--color-success-700);
+  border-color: var(--color-success-700);
+  color: var(--color-text-inverse);
+  text-decoration: none;
+}
+
+/* Botón Warning */
+.btn--warning {
+  background-color: var(--color-warning-600);
+  border-color: var(--color-warning-600);
+  color: var(--color-text-inverse);
+  box-shadow: var(--shadow-button);
+}
+
+.btn--warning:hover {
+  background-color: var(--color-warning-700);
+  border-color: var(--color-warning-700);
+  color: var(--color-text-inverse);
+  text-decoration: none;
+}
+
+/* Botón Danger/Error */
+.btn--danger,
+.btn--error {
+  background-color: var(--color-error-600);
+  border-color: var(--color-error-600);
+  color: var(--color-text-inverse);
+  box-shadow: var(--shadow-button);
+}
+
+.btn--danger:hover,
+.btn--error:hover {
+  background-color: var(--color-error-700);
+  border-color: var(--color-error-700);
+  color: var(--color-text-inverse);
+  text-decoration: none;
+}
+
+/* ========================================
+   📐 TAMAÑOS DE BOTONES
+======================================== */
+
+/* Botón Small */
+.btn--small,
+.btn--sm {
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--font-size-xs);
+  min-height: var(--height-button-sm);
+  gap: var(--space-1);
+}
+
+/* Botón Large */
+.btn--large,
+.btn--lg {
+  padding: var(--space-4) var(--space-6);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  min-height: var(--height-button-lg);
+  gap: var(--space-3);
+}
+
+/* Botón Extra Large */
+.btn--xl {
+  padding: var(--space-5) var(--space-8);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  min-height: 3.5rem;
+  gap: var(--space-3);
+}
+
+/* ========================================
+   🎯 MODIFICADORES ESPECIALES
+======================================== */
+
+/* Botón de ancho completo */
+.btn--full {
+  width: 100%;
+}
+
+/* Botón cuadrado/icono */
+.btn--square {
+  padding: var(--space-3);
+  aspect-ratio: 1;
+}
+
+.btn--square.btn--small {
+  padding: var(--space-2);
+}
+
+.btn--square.btn--large {
+  padding: var(--space-4);
+}
+
+/* Botón circular */
+.btn--circle {
+  border-radius: var(--border-radius-full);
+  padding: var(--space-3);
+  aspect-ratio: 1;
+}
+
+.btn--circle.btn--small {
+  padding: var(--space-2);
+}
+
+.btn--circle.btn--large {
+  padding: var(--space-4);
+}
+
+/* ========================================
+   🔄 ESTADOS DE CARGA
+======================================== */
+
+.btn--loading {
+  pointer-events: none;
+  position: relative;
+}
+
+.btn__text {
+  transition: opacity var(--duration-button);
+}
+
+.btn--loading .btn__text {
+  opacity: 0;
+}
+
+.btn__spinner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn__spinner svg {
+  width: 16px;
+  height: 16px;
+}
+
+.btn--small .btn__spinner svg {
+  width: 14px;
+  height: 14px;
+}
+
+.btn--large .btn__spinner svg {
+  width: 20px;
+  height: 20px;
+}
+
+.spinner-path {
+  animation: spin 1s linear infinite;
+  transform-origin: center;
+}
+
+/* ========================================
+   👥 GRUPOS DE BOTONES
+======================================== */
+
+.btn-group {
+  display: inline-flex;
+  border-radius: var(--border-radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-button);
+}
+
+.btn-group .btn {
+  border-radius: 0;
+  border-right-width: 0;
+  box-shadow: none;
+}
+
+.btn-group .btn:first-child {
+  border-top-left-radius: var(--border-radius-md);
+  border-bottom-left-radius: var(--border-radius-md);
+}
+
+.btn-group .btn:last-child {
+  border-top-right-radius: var(--border-radius-md);
+  border-bottom-right-radius: var(--border-radius-md);
+  border-right-width: 1px;
+}
+
+.btn-group .btn:not(:first-child):not(:last-child) {
+  border-radius: 0;
+}
+
+.btn-group .btn:hover,
+.btn-group .btn:focus {
+  position: relative;
+  z-index: 1;
+}
+
+/* Grupo vertical */
+.btn-group--vertical {
+  flex-direction: column;
+}
+
+.btn-group--vertical .btn {
+  border-right-width: 1px;
+  border-bottom-width: 0;
+}
+
+.btn-group--vertical .btn:first-child {
+  border-radius: var(--border-radius-md) var(--border-radius-md) 0 0;
+}
+
+.btn-group--vertical .btn:last-child {
+  border-radius: 0 0 var(--border-radius-md) var(--border-radius-md);
+  border-bottom-width: 1px;
+}
+
+/* ========================================
+   🎯 BOTONES ESPECIALIZADOS
+======================================== */
+
+/* Botón flotante (FAB) */
+.btn--fab {
+  position: fixed;
+  bottom: var(--space-6);
+  right: var(--space-6);
+  width: 56px;
+  height: 56px;
+  border-radius: var(--border-radius-full);
+  box-shadow: var(--shadow-lg);
+  z-index: var(--z-fixed);
+  padding: 0;
+}
+
+.btn--fab:hover {
+  box-shadow: var(--shadow-xl);
+  transform: scale(1.05);
+}
+
+/* Botón con badge */
+.btn--with-badge {
+  position: relative;
+}
+
+.btn__badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background-color: var(--color-error-500);
+  color: var(--color-text-inverse);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  min-width: 18px;
+  height: 18px;
+  border-radius: var(--border-radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--color-background);
+}
+
+/* Botón de toggle */
+.btn--toggle {
+  background-color: var(--color-background);
+  border-color: var(--border-color);
+  color: var(--color-text-secondary);
+}
+
+.btn--toggle.active,
+.btn--toggle[aria-pressed="true"] {
+  background-color: var(--color-primary-100);
+  border-color: var(--color-primary-500);
+  color: var(--color-primary-700);
+}
+
+/* ========================================
+   📱 BOTONES RESPONSIVOS
+======================================== */
+
+@media (max-width: 767px) {
+  .btn--responsive {
+    padding: var(--space-3);
+    min-width: 44px; /* Mínimo para tocar fácilmente */
+    min-height: 44px;
+  }
+  
+  .btn--responsive .btn__text {
+    display: none;
+  }
+  
+  .btn--responsive svg {
+    margin: 0;
+  }
+}
+
+/* ========================================
+   🎨 EFECTOS ESPECIALES
+======================================== */
+
+/* Efecto ripple */
+.btn--ripple {
+  overflow: hidden;
+  position: relative;
+}
+
+.btn--ripple::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.3s, height 0.3s;
+}
+
+.btn--ripple:active::before {
+  width: 300px;
+  height: 300px;
+}
+
+/* Efecto gradient hover */
+.btn--gradient {
+  background: var(--gradient-primary);
+  border: none;
+  color: var(--color-text-inverse);
+  position: relative;
+}
+
+.btn--gradient::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    135deg, 
+    var(--color-primary-700) 0%, 
+    var(--color-primary-800) 100%
+  );
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+  border-radius: inherit;
+}
+
+.btn--gradient:hover::before {
+  opacity: 1;
+}
+
+/* Efecto glow */
+.btn--glow {
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+}
+
+.btn--glow:hover {
+  box-shadow: 0 0 30px rgba(59, 130, 246, 0.5);
+}
+
+/* ========================================
+   🎯 BOTONES DE ACCIÓN ESPECÍFICOS
+======================================== */
+
+/* Botón de cerrar */
+.btn--close {
+  background: none;
+  border: none;
+  padding: var(--space-1);
+  color: var(--color-text-tertiary);
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.btn--close:hover {
+  color: var(--color-text-primary);
+  background-color: var(--color-background-secondary);
+}
+
+/* Botón de más opciones */
+.btn--more {
+  background: none;
+  border: none;
+  padding: var(--space-2);
+  color: var(--color-text-secondary);
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.btn--more:hover {
+  color: var(--color-text-primary);
+  background-color: var(--color-background-secondary);
+}
+
+/* Botón de favorito */
+.btn--favorite {
+  background: none;
+  border: none;
+  padding: var(--space-2);
+  color: var(--color-text-tertiary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.btn--favorite:hover {
+  color: var(--color-warning-500);
+}
+
+.btn--favorite.active {
+  color: var(--color-warning-500);
+}
+
+/* ========================================
+   🔄 ESTADOS INTERACTIVOS AVANZADOS
+======================================== */
+
+/* Hover con escala */
+.btn--scale:hover {
+  transform: scale(1.02);
+}
+
+.btn--scale:active {
+  transform: scale(0.98);
+}
+
+/* Hover con rotación */
+.btn--rotate:hover {
+  transform: rotate(2deg);
+}
+
+/* Hover con sombra */
+.btn--shadow-hover:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+/* ========================================
+   📱 ADAPTACIONES MÓVILES
+======================================== */
+
+@media (max-width: 767px) {
+  /* Botones más grandes en móvil */
+  .btn {
+    min-height: 44px;
+    padding: var(--space-3) var(--space-4);
+  }
+  
+  .btn--small {
+    min-height: 38px;
+    padding: var(--space-2) var(--space-3);
+  }
+  
+  .btn--large {
+    min-height: 52px;
+    padding: var(--space-4) var(--space-6);
+  }
+  
+  /* Botones de ancho completo en móvil */
+  .btn--mobile-full {
+    width: 100%;
+  }
+  
+  /* Grupos de botones apilados */
+  .btn-group--mobile-stack {
+    flex-direction: column;
+  }
+  
+  .btn-group--mobile-stack .btn {
+    width: 100%;
+    border-radius: var(--border-radius-md);
+    border-width: 1px;
+    margin-bottom: var(--space-2);
+  }
+  
+  .btn-group--mobile-stack .btn:last-child {
+    margin-bottom: 0;
+  }
+}
+
+/* ========================================
+   ♿ ACCESIBILIDAD
+======================================== */
+
+/* Botones para usuarios con preferencias de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+  }
+  
+  .btn--ripple::before,
+  .btn--gradient::before {
+    transition: none;
+  }
+  
+  .btn:hover,
+  .btn:active {
+    transform: none;
+  }
+}
+
+/* Alto contraste */
+@media (prefers-contrast: high) {
+  .btn {
+    border-width: 2px;
+  }
+  
+  .btn--primary {
+    border-color: var(--color-primary-900);
+  }
+  
+  .btn--secondary {
+    border-color: var(--color-text-primary);
+  }
+}
+
+/* ========================================
+   🎨 TEMAS ESPECIALES
+======================================== */
+
+/* Tema glassmorphism */
+.btn--glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--color-text-primary);
+}
+
+.btn--glass:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Tema neomorfismo */
+.btn--neomorphic {
+  background: var(--color-background);
+  border: none;
+  box-shadow: 
+    8px 8px 16px rgba(0, 0, 0, 0.1),
+    -8px -8px 16px rgba(255, 255, 255, 0.7);
+}
+
+.btn--neomorphic:hover {
+  box-shadow: 
+    4px 4px 8px rgba(0, 0, 0, 0.1),
+    -4px -4px 8px rgba(255, 255, 255, 0.7);
+}
+
+.btn--neomorphic:active {
+  box-shadow: 
+    inset 4px 4px 8px rgba(0, 0, 0, 0.1),
+    inset -4px -4px 8px rgba(255, 255, 255, 0.7);
+}
+
+/* ========================================
+   🎯 UTILIDADES DE BOTONES
+======================================== */
+
+/* Espaciado entre botones */
+.btn + .btn {
+  margin-left: var(--space-2);
+}
+
+.btn-stack .btn {
+  margin-left: 0;
+  margin-bottom: var(--space-2);
+}
+
+.btn-stack .btn:last-child {
+  margin-bottom: 0;
+}
+
+/* Centrar botones */
+.btn-center {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+/* Justificar botones */
+.btn-justify {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+/* ========================================
+   🔧 ESTADOS DE DEBUG (solo desarrollo)
+======================================== */
+
+[data-env="development"] .btn {
+  position: relative;
+}
+
+[data-env="development"] .btn::after {
+  content: attr(class);
+  position: absolute;
+  top: -20px;
+  left: 0;
+  font-size: 10px;
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 2px 4px;
+  border-radius: 2px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  z-index: 1000;
+}
+
+[data-env="development"] .btn:hover::after {
+  opacity: 1;
+}

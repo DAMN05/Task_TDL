@@ -1,0 +1,898 @@
+/* src/styles/components/kanban.css - 📊 ESTILOS DEL TABLERO KANBAN */
+
+/* ========================================
+   📊 CONTENEDOR PRINCIPAL DEL KANBAN
+======================================== */
+
+.kanban-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-6);
+  padding: var(--space-4) 0;
+  min-height: 500px;
+  overflow-x: auto;
+}
+
+@media (max-width: 1023px) {
+  .kanban-board {
+    grid-template-columns: repeat(3, minmax(280px, 1fr));
+    overflow-x: auto;
+    padding: var(--space-4);
+    scroll-snap-type: x mandatory;
+  }
+}
+
+@media (max-width: 767px) {
+  .kanban-board {
+    grid-template-columns: repeat(3, 260px);
+    gap: var(--space-4);
+  }
+}
+
+/* ========================================
+   📋 COLUMNAS DEL KANBAN
+======================================== */
+
+.kanban-column {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-background-secondary);
+  border-radius: var(--border-radius-lg);
+  min-height: 500px;
+  padding: var(--space-4);
+  scroll-snap-align: start;
+  position: relative;
+  border: 2px solid transparent;
+  transition: all var(--transition-fast);
+}
+
+.kanban-column:hover {
+  border-color: var(--border-color);
+  box-shadow: var(--shadow-sm);
+}
+
+.kanban-column--drag-over {
+  border-color: var(--color-primary-500);
+  background-color: var(--color-primary-50);
+  box-shadow: var(--shadow-md);
+}
+
+/* Estados de columnas */
+.kanban-column--pendiente {
+  border-top: 4px solid var(--color-warning-500);
+}
+
+.kanban-column--en_progreso {
+  border-top: 4px solid var(--color-info-500);
+}
+
+.kanban-column--terminada {
+  border-top: 4px solid var(--color-success-500);
+}
+
+/* ========================================
+   🎯 ENCABEZADO DE COLUMNA
+======================================== */
+
+.kanban-column__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.kanban-column__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.kanban-column__icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.kanban-column--pendiente .kanban-column__icon {
+  color: var(--color-warning-500);
+}
+
+.kanban-column--en_progreso .kanban-column__icon {
+  color: var(--color-info-500);
+}
+
+.kanban-column--terminada .kanban-column__icon {
+  color: var(--color-success-500);
+}
+
+.kanban-column__count {
+  background-color: var(--color-background-tertiary);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--border-radius-full);
+  min-width: 24px;
+  text-align: center;
+}
+
+.kanban-column--pendiente .kanban-column__count {
+  background-color: var(--color-warning-100);
+  color: var(--color-warning-700);
+}
+
+.kanban-column--en_progreso .kanban-column__count {
+  background-color: var(--color-info-100);
+  color: var(--color-info-700);
+}
+
+.kanban-column--terminada .kanban-column__count {
+  background-color: var(--color-success-100);
+  color: var(--color-success-700);
+}
+
+/* ========================================
+   📄 ÁREA DE TAREAS
+======================================== */
+
+.kanban-column__tasks {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-height: 100px;
+  overflow-y: auto;
+  padding-right: var(--space-1); /* Espacio para scrollbar */
+}
+
+.kanban-column__tasks:empty::before {
+  content: 'Arrastra tareas aquí';
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100px;
+  color: var(--color-text-tertiary);
+  font-size: var(--font-size-sm);
+  border: 2px dashed var(--border-color);
+  border-radius: var(--border-radius-md);
+  background-color: var(--color-surface);
+}
+
+.kanban-column__tasks--drag-over:empty::before {
+  border-color: var(--color-primary-500);
+  color: var(--color-primary-600);
+  background-color: var(--color-primary-50);
+}
+
+/* Scrollbar personalizado */
+.kanban-column__tasks::-webkit-scrollbar {
+  width: 4px;
+}
+
+.kanban-column__tasks::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.kanban-column__tasks::-webkit-scrollbar-thumb {
+  background: var(--color-text-tertiary);
+  border-radius: var(--border-radius-full);
+  opacity: 0.3;
+}
+
+.kanban-column__tasks::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-secondary);
+  opacity: 0.6;
+}
+
+/* ========================================
+   🎴 TARJETAS DE TAREAS KANBAN
+======================================== */
+
+.kanban-task {
+  background-color: var(--color-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  padding: var(--space-4);
+  cursor: grab;
+  transition: all var(--transition-fast);
+  position: relative;
+  user-select: none;
+  box-shadow: var(--shadow-sm);
+}
+
+.kanban-task:hover {
+  border-color: var(--color-primary-300);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.kanban-task:active {
+  cursor: grabbing;
+}
+
+.kanban-task--dragging {
+  opacity: 0.7;
+  transform: rotate(5deg) scale(1.02);
+  box-shadow: var(--shadow-lg);
+  z-index: 1000;
+  cursor: grabbing;
+}
+
+.kanban-task--drag-preview {
+  opacity: 0.8;
+  transform: rotate(3deg);
+  pointer-events: none;
+}
+
+/* Estados de prioridad */
+.kanban-task--priority-alta {
+  border-left: 4px solid var(--color-error-500);
+}
+
+.kanban-task--priority-media {
+  border-left: 4px solid var(--color-warning-500);
+}
+
+.kanban-task--priority-baja {
+  border-left: 4px solid var(--color-text-tertiary);
+}
+
+/* Tarea vencida */
+.kanban-task--overdue {
+  background-color: var(--color-error-50);
+  border-color: var(--color-error-200);
+}
+
+/* ========================================
+   📝 CONTENIDO DE TARJETA KANBAN
+======================================== */
+
+.kanban-task__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: var(--space-3);
+}
+
+.kanban-task__title {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+  margin: 0;
+  line-height: var(--line-height-snug);
+  flex: 1;
+  word-wrap: break-word;
+}
+
+.kanban-task__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.kanban-task:hover .kanban-task__actions {
+  opacity: 1;
+}
+
+.kanban-task__action {
+  background: none;
+  border: none;
+  color: var(--color-text-tertiary);
+  cursor: pointer;
+  padding: var(--space-1);
+  border-radius: var(--border-radius-sm);
+  transition: all var(--transition-fast);
+}
+
+.kanban-task__action:hover {
+  color: var(--color-text-primary);
+  background-color: var(--color-background-secondary);
+}
+
+.kanban-task__description {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+  margin-bottom: var(--space-3);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.kanban-task__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-color);
+}
+
+.kanban-task__priority {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--border-radius-sm);
+  text-transform: capitalize;
+}
+
+.kanban-task__priority--alta {
+  background-color: var(--color-error-100);
+  color: var(--color-error-700);
+}
+
+.kanban-task__priority--media {
+  background-color: var(--color-warning-100);
+  color: var(--color-warning-700);
+}
+
+.kanban-task__priority--baja {
+  background-color: var(--color-background-tertiary);
+  color: var(--color-text-secondary);
+}
+
+.kanban-task__date {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+}
+
+.kanban-task__date--overdue {
+  color: var(--color-error-600);
+  font-weight: var(--font-weight-medium);
+}
+
+.kanban-task__date--today {
+  color: var(--color-warning-600);
+  font-weight: var(--font-weight-medium);
+}
+
+/* ========================================
+   ➕ BOTÓN AGREGAR TAREA
+======================================== */
+
+.kanban-add-task {
+  margin-top: var(--space-3);
+  padding: var(--space-3);
+  border: 2px dashed var(--border-color);
+  border-radius: var(--border-radius-md);
+  background: none;
+  color: var(--color-text-tertiary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.kanban-add-task:hover {
+  border-color: var(--color-primary-500);
+  color: var(--color-primary-600);
+  background-color: var(--color-primary-50);
+}
+
+.kanban-add-task:focus {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* ========================================
+   📊 ESTADÍSTICAS DEL KANBAN
+======================================== */
+
+.kanban-stats {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-6);
+  padding: var(--space-4);
+  background-color: var(--color-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+}
+
+.kanban-stats__item {
+  text-align: center;
+  flex: 1;
+}
+
+.kanban-stats__number {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  display: block;
+  margin-bottom: var(--space-1);
+}
+
+.kanban-stats__label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.kanban-stats__item--pending .kanban-stats__number {
+  color: var(--color-warning-600);
+}
+
+.kanban-stats__item--progress .kanban-stats__number {
+  color: var(--color-info-600);
+}
+
+.kanban-stats__item--completed .kanban-stats__number {
+  color: var(--color-success-600);
+}
+
+/* ========================================
+   🔍 FILTROS Y CONTROLES
+======================================== */
+
+.kanban-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-6);
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.kanban-filters {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.kanban-filter {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background-color: var(--color-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  font-size: var(--font-size-sm);
+}
+
+.kanban-filter:hover {
+  border-color: var(--color-primary-500);
+  background-color: var(--color-primary-50);
+}
+
+.kanban-filter--active {
+  background-color: var(--color-primary-500);
+  border-color: var(--color-primary-500);
+  color: var(--color-text-inverse);
+}
+
+.kanban-search {
+  position: relative;
+  min-width: 200px;
+}
+
+.kanban-search__input {
+  width: 100%;
+  padding: var(--space-2) var(--space-3) var(--space-2) 2.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  font-size: var(--font-size-sm);
+  background-color: var(--color-surface);
+  transition: all var(--transition-fast);
+}
+
+.kanban-search__input:focus {
+  border-color: var(--color-primary-500);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.kanban-search__icon {
+  position: absolute;
+  left: var(--space-3);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-tertiary);
+  width: 16px;
+  height: 16px;
+}
+
+/* ========================================
+   📱 RESPONSIVE KANBAN
+======================================== */
+
+@media (max-width: 1023px) {
+  .kanban-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .kanban-filters {
+    justify-content: center;
+  }
+  
+  .kanban-search {
+    min-width: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .kanban-board {
+    gap: var(--space-3);
+    padding: var(--space-3);
+    grid-template-columns: repeat(3, 240px);
+  }
+  
+  .kanban-column {
+    padding: var(--space-3);
+  }
+  
+  .kanban-column__header {
+    margin-bottom: var(--space-3);
+  }
+  
+  .kanban-column__title {
+    font-size: var(--font-size-base);
+  }
+  
+  .kanban-task {
+    padding: var(--space-3);
+  }
+  
+  .kanban-task__title {
+    font-size: var(--font-size-sm);
+  }
+  
+  .kanban-task__description {
+    font-size: var(--font-size-xs);
+    -webkit-line-clamp: 1;
+  }
+  
+  .kanban-stats {
+    padding: var(--space-3);
+  }
+  
+  .kanban-stats__number {
+    font-size: var(--font-size-xl);
+  }
+  
+  .kanban-filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .kanban-filter {
+    justify-content: center;
+  }
+}
+
+/* Modo horizontal en móvil muy pequeño */
+@media (max-width: 480px) {
+  .kanban-board {
+    grid-template-columns: repeat(3, 200px);
+    padding: var(--space-2);
+    gap: var(--space-2);
+  }
+  
+  .kanban-column {
+    padding: var(--space-2);
+  }
+  
+  .kanban-task {
+    padding: var(--space-2);
+  }
+  
+  .kanban-task__actions {
+    opacity: 1; /* Siempre visible en móvil */
+  }
+}
+
+/* ========================================
+   🎬 ANIMACIONES DE DRAG & DROP
+======================================== */
+
+@keyframes task-drag-start {
+  from {
+    transform: rotate(0deg) scale(1);
+  }
+  to {
+    transform: rotate(5deg) scale(1.02);
+  }
+}
+
+@keyframes task-drop {
+  from {
+    transform: scale(1.1);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes column-highlight {
+  0%, 100% {
+    border-color: var(--color-primary-500);
+    background-color: var(--color-primary-50);
+  }
+  50% {
+    border-color: var(--color-primary-600);
+    background-color: var(--color-primary-100);
+  }
+}
+
+.kanban-task--drag-start {
+  animation: task-drag-start var(--transition-fast) ease-out;
+}
+
+.kanban-task--drop {
+  animation: task-drop var(--transition-fast) ease-out;
+}
+
+.kanban-column--drag-over {
+  animation: column-highlight 1s ease-in-out infinite;
+}
+
+/* ========================================
+   ♿ ACCESIBILIDAD KANBAN
+======================================== */
+
+/* Indicadores de teclado */
+.kanban-task:focus {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.kanban-column[aria-dropeffect="move"] {
+  border-color: var(--color-primary-500);
+  background-color: var(--color-primary-50);
+}
+
+/* Screen reader text */
+.kanban-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Anuncios para lectores de pantalla */
+.kanban-live-region {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Alto contraste */
+@media (prefers-contrast: high) {
+  .kanban-task {
+    border-width: 2px;
+  }
+  
+  .kanban-column {
+    border-width: 2px;
+  }
+  
+  .kanban-task--priority-alta {
+    border-left-width: 6px;
+  }
+  
+  .kanban-task--priority-media {
+    border-left-width: 6px;
+  }
+  
+  .kanban-task--priority-baja {
+    border-left-width: 6px;
+  }
+}
+
+/* Movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  .kanban-task,
+  .kanban-column,
+  .kanban-filter {
+    transition: none;
+  }
+  
+  .kanban-task:hover {
+    transform: none;
+  }
+  
+  .kanban-task--dragging {
+    transform: none;
+  }
+  
+  .kanban-task--drag-start,
+  .kanban-task--drop,
+  .kanban-column--drag-over {
+    animation: none;
+  }
+}
+
+/* ========================================
+   🎨 TEMAS ALTERNATIVOS DEL KANBAN
+======================================== */
+
+/* Tema compacto */
+.kanban-board--compact .kanban-column {
+  padding: var(--space-3);
+}
+
+.kanban-board--compact .kanban-task {
+  padding: var(--space-3);
+}
+
+.kanban-board--compact .kanban-task__title {
+  font-size: var(--font-size-sm);
+}
+
+.kanban-board--compact .kanban-task__description {
+  -webkit-line-clamp: 1;
+  margin-bottom: var(--space-2);
+}
+
+/* Tema minimalista */
+.kanban-board--minimal .kanban-column {
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.kanban-board--minimal .kanban-task {
+  box-shadow: none;
+  border: 1px solid var(--border-color);
+}
+
+.kanban-board--minimal .kanban-task:hover {
+  box-shadow: var(--shadow-sm);
+}
+
+/* Tema oscuro */
+.kanban-board--dark {
+  background-color: var(--color-background);
+}
+
+.kanban-board--dark .kanban-column {
+  background-color: var(--color-surface-secondary);
+}
+
+.kanban-board--dark .kanban-task {
+  background-color: var(--color-surface);
+  border-color: var(--border-color-secondary);
+}
+
+/* ========================================
+   🔧 UTILIDADES ESPECÍFICAS DEL KANBAN
+======================================== */
+
+/* Ocultar scrollbar horizontal en algunas situaciones */
+.kanban-board--hide-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.kanban-board--hide-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Altura fija para columnas */
+.kanban-column--fixed-height {
+  height: 600px;
+}
+
+.kanban-column--fixed-height .kanban-column__tasks {
+  overflow-y: auto;
+}
+
+/* Indicador de nueva tarea */
+.kanban-task--new {
+  border: 2px solid var(--color-success-500);
+  background-color: var(--color-success-50);
+  animation: new-task-pulse 2s ease-in-out;
+}
+
+@keyframes new-task-pulse {
+  0%, 100% {
+    border-color: var(--color-success-500);
+    background-color: var(--color-success-50);
+  }
+  50% {
+    border-color: var(--color-success-600);
+    background-color: var(--color-success-100);
+  }
+}
+
+/* Modo solo lectura */
+.kanban-board--readonly .kanban-task {
+  cursor: default;
+  user-select: text;
+}
+
+.kanban-board--readonly .kanban-task:hover {
+  transform: none;
+}
+
+.kanban-board--readonly .kanban-add-task {
+  display: none;
+}
+
+.kanban-board--readonly .kanban-task__actions {
+  display: none;
+}
+
+/* ========================================
+   📊 ESTADÍSTICAS AVANZADAS
+======================================== */
+
+.kanban-advanced-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.kanban-stat-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  padding: var(--space-4);
+  text-align: center;
+  transition: all var(--transition-fast);
+}
+
+.kanban-stat-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.kanban-stat-card__icon {
+  width: 32px;
+  height: 32px;
+  margin: 0 auto var(--space-2);
+  color: var(--color-primary-500);
+}
+
+.kanban-stat-card__number {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-1);
+}
+
+.kanban-stat-card__label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+.kanban-stat-card--trend-up .kanban-stat-card__number {
+  color: var(--color-success-600);
+}
+
+.kanban-stat-card--trend-down .kanban-stat-card__number {
+  color: var(--color-error-600);
+}
