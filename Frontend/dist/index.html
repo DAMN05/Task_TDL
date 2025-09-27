@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TodoList - Gestiona tus tareas de manera eficiente">
+    <title>TodoList - Gestiona tus tareas</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+  <script type="module" crossorigin src="/assets/index-GEYqfnsF.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-yCF7b2ZT.css">
+</head>
+<body>
+    <!-- Loading Spinner Global -->
+    <div id="global-spinner" class="global-spinner hidden" role="status" aria-label="Cargando">
+        <div class="spinner">
+            <div class="spinner__circle"></div>
+        </div>
+        <span class="sr-only">Cargando...</span>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="false"></div>
+
+    <!-- Header Navigation -->
+    <header id="app-header" class="header hidden">
+        <div class="container">
+            <div class="header-content">
+                <!-- Logo -->
+                <div class="header-logo">
+                    <a href="/dashboard" class="logo" data-route="/dashboard">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/>
+                        </svg>
+                        TodoList
+                    </a>
+                </div>
+
+                <!-- Navigation Menu -->
+                <nav class="nav" role="navigation" aria-label="Navegación principal">
+                    <ul class="nav-list">
+                        <li><a href="/dashboard" class="nav-link" data-route="/dashboard">Dashboard</a></li>
+                        <li><a href="/tasks" class="nav-link" data-route="/tasks">Mis Tareas</a></li>
+                        <li><a href="/profile" class="nav-link" data-route="/profile">Perfil</a></li>
+                    </ul>
+                </nav>
+
+                <!-- User Actions -->
+                <div class="header-actions">
+                    <span id="user-greeting" class="user-greeting hidden"></span>
+                    <button id="logout-btn" class="btn btn--secondary btn--small">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.59L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/>
+                        </svg>
+                        Salir
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Toggle -->
+                <button id="mobile-menu-toggle" class="mobile-menu-toggle" aria-label="Abrir menú">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main id="app-content" class="main-content">
+        <!-- Vista inicial de carga -->
+        <div class="loading-view">
+            <div class="spinner">
+                <div class="spinner__circle"></div>
+            </div>
+            <p>Inicializando aplicación...</p>
+        </div>
+    </main>
+
+    <!-- Modal Container -->
+    <div id="modal-container" class="modal-container"></div>
+
+    <!-- Screen Reader Only Content -->
+    <div id="sr-announcements" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Scripts -->
+</body>
+</html>

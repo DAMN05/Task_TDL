@@ -1,0 +1,395 @@
+/* src/styles/variables.css - 🎨 VARIABLES CSS GLOBALES */
+
+:root {
+  /* ========================================
+     🎨 COLORES PRINCIPALES
+  ======================================== */
+  
+  /* Colores de marca */
+  --color-primary: #3b82f6;
+  --color-primary-dark: #2563eb;
+  --color-primary-light: #60a5fa;
+  --color-primary-50: #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-200: #bfdbfe;
+  --color-primary-500: #3b82f6;
+  --color-primary-600: #2563eb;
+  --color-primary-700: #1d4ed8;
+  --color-primary-900: #1e3a8a;
+
+  /* Colores secundarios */
+  --color-secondary: #6b7280;
+  --color-secondary-dark: #4b5563;
+  --color-secondary-light: #9ca3af;
+
+  /* Estados */
+  --color-success: #10b981;
+  --color-success-dark: #059669;
+  --color-success-light: #34d399;
+  --color-success-50: #ecfdf5;
+  --color-success-100: #d1fae5;
+  --color-success-500: #10b981;
+  --color-success-600: #059669;
+  --color-success-700: #047857;
+
+  --color-warning: #f59e0b;
+  --color-warning-dark: #d97706;
+  --color-warning-light: #fbbf24;
+  --color-warning-50: #fffbeb;
+  --color-warning-100: #fef3c7;
+  --color-warning-500: #f59e0b;
+  --color-warning-600: #d97706;
+
+  --color-error: #ef4444;
+  --color-error-dark: #dc2626;
+  --color-error-light: #f87171;
+  --color-error-50: #fef2f2;
+  --color-error-100: #fee2e2;
+  --color-error-500: #ef4444;
+  --color-error-600: #dc2626;
+
+  --color-info: #06b6d4;
+  --color-info-dark: #0891b2;
+  --color-info-light: #22d3ee;
+  --color-info-50: #ecfeff;
+  --color-info-100: #cffafe;
+  --color-info-500: #06b6d4;
+
+  /* ========================================
+     🌙 COLORES DE FONDO Y SUPERFICIE
+  ======================================== */
+  
+  --color-background: #ffffff;
+  --color-background-secondary: #f8fafc;
+  --color-background-tertiary: #f1f5f9;
+  
+  --color-surface: #ffffff;
+  --color-surface-secondary: #f8fafc;
+  --color-surface-tertiary: #e2e8f0;
+  --color-surface-hover: #f1f5f9;
+  
+  /* Overlays */
+  --color-overlay: rgba(15, 23, 42, 0.8);
+  --color-overlay-light: rgba(15, 23, 42, 0.4);
+
+  /* ========================================
+     📝 COLORES DE TEXTO
+  ======================================== */
+  
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #475569;
+  --color-text-tertiary: #64748b;
+  --color-text-disabled: #94a3b8;
+  --color-text-inverse: #ffffff;
+  --color-text-muted: #6b7280;
+
+  /* ========================================
+     🎯 COLORES DE TAREAS
+  ======================================== */
+  
+  /* Estados de tareas */
+  --color-task-pending: var(--color-warning-500);
+  --color-task-progress: var(--color-info-500);
+  --color-task-completed: var(--color-success-500);
+  --color-task-overdue: var(--color-error-500);
+
+  /* Prioridades */
+  --color-priority-low: var(--color-secondary);
+  --color-priority-medium: var(--color-warning-500);
+  --color-priority-high: var(--color-error-500);
+
+  /* ========================================
+     📏 ESPACIADO
+  ======================================== */
+  
+  --space-0: 0;
+  --space-1: 0.25rem;    /* 4px */
+  --space-2: 0.5rem;     /* 8px */
+  --space-3: 0.75rem;    /* 12px */
+  --space-4: 1rem;       /* 16px */
+  --space-5: 1.25rem;    /* 20px */
+  --space-6: 1.5rem;     /* 24px */
+  --space-8: 2rem;       /* 32px */
+  --space-10: 2.5rem;    /* 40px */
+  --space-12: 3rem;      /* 48px */
+  --space-16: 4rem;      /* 64px */
+  --space-20: 5rem;      /* 80px */
+  --space-24: 6rem;      /* 96px */
+  --space-32: 8rem;      /* 128px */
+
+  /* ========================================
+     🔤 TIPOGRAFÍA
+  ======================================== */
+  
+  /* Familias de fuentes */
+  --font-family-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-family-mono: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, monospace;
+
+  /* Tamaños de fuente */
+  --font-size-xs: 0.75rem;     /* 12px */
+  --font-size-sm: 0.875rem;    /* 14px */
+  --font-size-base: 1rem;      /* 16px */
+  --font-size-lg: 1.125rem;    /* 18px */
+  --font-size-xl: 1.25rem;     /* 20px */
+  --font-size-2xl: 1.5rem;     /* 24px */
+  --font-size-3xl: 1.875rem;   /* 30px */
+  --font-size-4xl: 2.25rem;    /* 36px */
+  --font-size-5xl: 3rem;       /* 48px */
+
+  /* Pesos de fuente */
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Altura de línea */
+  --line-height-tight: 1.25;
+  --line-height-snug: 1.375;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.625;
+  --line-height-loose: 2;
+
+  /* ========================================
+     📐 BORDES Y RADIOS
+  ======================================== */
+  
+  --border-width-0: 0;
+  --border-width-1: 1px;
+  --border-width-2: 2px;
+  --border-width-4: 4px;
+
+  --border-radius-none: 0;
+  --border-radius-sm: 0.25rem;   /* 4px */
+  --border-radius-md: 0.375rem;  /* 6px */
+  --border-radius-lg: 0.5rem;    /* 8px */
+  --border-radius-xl: 0.75rem;   /* 12px */
+  --border-radius-2xl: 1rem;     /* 16px */
+  --border-radius-full: 9999px;
+
+  /* Colores de borde */
+  --border-color: #e2e8f0;
+  --border-color-secondary: #cbd5e1;
+  --border-color-focus: var(--color-primary-500);
+  --border-color-error: var(--color-error-500);
+  --border-color-success: var(--color-success-500);
+
+  /* ========================================
+     🎭 SOMBRAS
+  ======================================== */
+  
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  --shadow-inner: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+
+  /* Sombras específicas */
+  --shadow-button: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-button-hover: 0 4px 8px -2px rgba(0, 0, 0, 0.1);
+  --shadow-card: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  --shadow-modal: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+
+  /* ========================================
+     📱 BREAKPOINTS RESPONSIVOS
+  ======================================== */
+  
+  --breakpoint-xs: 480px;
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+
+  /* ========================================
+     🎬 TRANSICIONES Y ANIMACIONES
+  ======================================== */
+  
+  --transition-fast: 150ms ease-in-out;
+  --transition-normal: 300ms ease-in-out;
+  --transition-slow: 500ms ease-in-out;
+
+  /* Curvas de timing */
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Duraciones específicas */
+  --duration-tooltip: 150ms;
+  --duration-modal: 300ms;
+  --duration-toast: 300ms;
+  --duration-button: 150ms;
+
+  /* ========================================
+     🏗️ LAYOUT Y CONTENEDORES
+  ======================================== */
+  
+  --container-sm: 640px;
+  --container-md: 768px;
+  --container-lg: 1024px;
+  --container-xl: 1280px;
+  --container-2xl: 1536px;
+
+  /* Márgenes del contenedor */
+  --container-padding: var(--space-4);
+  --container-padding-lg: var(--space-6);
+
+  /* ========================================
+     📋 ALTURAS Y ANCHOS ESPECÍFICOS
+  ======================================== */
+  
+  --height-header: 4rem;          /* 64px */
+  --height-nav: 3rem;             /* 48px */
+  --height-button: 2.5rem;        /* 40px */
+  --height-button-sm: 2rem;       /* 32px */
+  --height-button-lg: 3rem;       /* 48px */
+  --height-input: 2.5rem;         /* 40px */
+  --height-modal-header: 3.5rem;  /* 56px */
+
+  --width-sidebar: 16rem;         /* 256px */
+  --width-sidebar-collapsed: 4rem; /* 64px */
+
+  /* ========================================
+     🎯 Z-INDEX LAYERS
+  ======================================== */
+  
+  --z-dropdown: 1000;
+  --z-sticky: 1020;
+  --z-fixed: 1030;
+  --z-modal-backdrop: 1040;
+  --z-modal: 1050;
+  --z-popover: 1060;
+  --z-tooltip: 1070;
+  --z-toast: 1080;
+
+  /* ========================================
+     🌟 EFECTOS ESPECIALES
+  ======================================== */
+  
+  /* Gradientes */
+  --gradient-primary: linear-gradient(135deg, var(--color-primary-500) 0%, var(--color-primary-600) 100%);
+  --gradient-success: linear-gradient(135deg, var(--color-success-500) 0%, var(--color-success-600) 100%);
+  --gradient-warning: linear-gradient(135deg, var(--color-warning-500) 0%, var(--color-warning-600) 100%);
+  --gradient-error: linear-gradient(135deg, var(--color-error-500) 0%, var(--color-error-600) 100%);
+
+  /* Blur */
+  --blur-sm: 4px;
+  --blur-md: 8px;
+  --blur-lg: 16px;
+
+  /* ========================================
+     📐 GRID Y FLEXBOX
+  ======================================== */
+  
+  --grid-gap: var(--space-4);
+  --grid-gap-sm: var(--space-2);
+  --grid-gap-lg: var(--space-6);
+
+  /* ========================================
+     🎨 ESTADOS ESPECÍFICOS DE COMPONENTES
+  ======================================== */
+  
+  /* Loading states */
+  --color-skeleton: #e2e8f0;
+  --color-skeleton-shimmer: #f1f5f9;
+
+  /* Focus states */
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+  --focus-ring-color: var(--color-primary-500);
+  --focus-ring-opacity: 0.5;
+
+  /* Disabled states */
+  --disabled-opacity: 0.5;
+  --disabled-cursor: not-allowed;
+}
+
+/* ========================================
+   🌙 MODO OSCURO (Dark Mode)
+======================================== */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Colores de fondo en modo oscuro */
+    --color-background: #0f172a;
+    --color-background-secondary: #1e293b;
+    --color-background-tertiary: #334155;
+    
+    --color-surface: #1e293b;
+    --color-surface-secondary: #334155;
+    --color-surface-tertiary: #475569;
+    --color-surface-hover: #334155;
+    
+    /* Colores de texto en modo oscuro */
+    --color-text-primary: #f8fafc;
+    --color-text-secondary: #cbd5e1;
+    --color-text-tertiary: #94a3b8;
+    --color-text-disabled: #64748b;
+    --color-text-inverse: #0f172a;
+    
+    /* Bordes en modo oscuro */
+    --border-color: #334155;
+    --border-color-secondary: #475569;
+    
+    /* Skeleton en modo oscuro */
+    --color-skeleton: #334155;
+    --color-skeleton-shimmer: #475569;
+  }
+}
+
+/* ========================================
+   🎯 CLASE PARA FORZAR MODO OSCURO
+======================================== */
+
+[data-theme="dark"] {
+  --color-background: #0f172a;
+  --color-background-secondary: #1e293b;
+  --color-background-tertiary: #334155;
+  
+  --color-surface: #1e293b;
+  --color-surface-secondary: #334155;
+  --color-surface-tertiary: #475569;
+  --color-surface-hover: #334155;
+  
+  --color-text-primary: #f8fafc;
+  --color-text-secondary: #cbd5e1;
+  --color-text-tertiary: #94a3b8;
+  --color-text-disabled: #64748b;
+  --color-text-inverse: #0f172a;
+  
+  --border-color: #334155;
+  --border-color-secondary: #475569;
+  
+  --color-skeleton: #334155;
+  --color-skeleton-shimmer: #475569;
+}
+
+/* ========================================
+   🎨 UTILIDADES DE COLORES PERSONALIZADAS
+======================================== */
+
+:root {
+  /* Gradientes para cards especiales */
+  --gradient-card-primary: linear-gradient(135deg, 
+    var(--color-primary-50) 0%, 
+    var(--color-primary-100) 100%);
+  
+  --gradient-card-success: linear-gradient(135deg, 
+    var(--color-success-50) 0%, 
+    var(--color-success-100) 100%);
+  
+  --gradient-card-warning: linear-gradient(135deg, 
+    var(--color-warning-50) 0%, 
+    var(--color-warning-100) 100%);
+  
+  --gradient-card-error: linear-gradient(135deg, 
+    var(--color-error-50) 0%, 
+    var(--color-error-100) 100%);
+
+  /* Hover states para cards */
+  --hover-primary: var(--color-primary-50);
+  --hover-success: var(--color-success-50);
+  --hover-warning: var(--color-warning-50);
+  --hover-error: var(--color-error-50);
+}
